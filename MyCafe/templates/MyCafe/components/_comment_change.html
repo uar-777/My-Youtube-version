@@ -1,0 +1,15 @@
+<div class="collapse" id="collapseExample_{{ comment.pk }}">
+    <div class="card card-body bg-black text-light border-0">
+        <form action="{% url 'comment_update' comment.pk %}" method="post" class="comment_form w-40">
+            {% csrf_token %}
+            <p>
+
+                <textarea name="text" cols="40" rows="10" class="form-control" placeholder="Оставить отзыв" required=""
+                          id="id_text">{{ comment.text }}</textarea>
+
+
+            </p>
+            <button class="btn btn-primary" type="submit">Изменить отзыв</button>
+        </form>
+    </div>
+</div>

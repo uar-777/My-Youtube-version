@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block main %}
+
+<h1 class="detail-title text-center text-danger">{{ product.title }}</h1>
+
+<div class="product-detail-page text-light">
+
+    <div class="detail-grid">
+
+        <div class="detail-image-box">
+            <img src="{{ product.photo.url }}" alt="{{ product.title }}" class="detail-image">
+        </div>
+
+        <div class="detail-info">
+
+            <div class="detail-price">
+                {{ product.price }}
+            </div>
+
+            <div class="detail-description-box">
+                <h3 class="detail-subtitle">Описание</h3>
+                <p class="detail-description">
+                    {{ product.description }}
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<h2 class="text-light mt-5 mb-4 text-center">Похожие товары</h2>
+
+<div class="row g-3">
+
+    {% for product in related_products %}
+
+        {% include 'MyCafe/components/_product_frame.html' %}
+    {% endfor %}
+
+</div>
+{% endblock main %}

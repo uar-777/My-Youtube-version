@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block main %}
+<h1 class="news">Меню</h1>
+
+  <div class="row g-3">
+
+      {% for product in products %}
+        {% include 'MyCafe/components/_product_frame.html' %}
+            {% endfor %}
+
+  </div>
+
+
+
+
+
+{% endblock main %}

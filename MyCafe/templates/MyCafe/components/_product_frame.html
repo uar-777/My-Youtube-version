@@ -1,0 +1,11 @@
+<a class="product_card" href="{% url 'product_detail' product.slug %}">
+  <div class="card bg-dark text-light h-100">
+        <img src="{{ product.photo.url }}" class="card-img-top" alt="{{ product.title }}" width=200px height=300px>
+      <div class="card-body">
+      <h5 class="card-title">{{ product.title }}</h5>
+      <span class="btn btn-dark text-danger fw-bold">
+        {{ product.price }}
+      </span>
+    </div>
+  </div>
+</a>

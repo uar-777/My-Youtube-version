@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block main %}
+
+<h1 class="branches-title">Филиалы</h1>
+
+<div class="branches-grid">
+    {% for branch in branches %}
+        <div class="branch-card">
+            <div class="card bg-dark text-light h-100">
+                <img src="{{ branch.photo.url }}" class="card-img-top branch-img" alt="{{ branch.title }}">
+
+                <div class="card-body branch-card-body">
+                    <h3 class="branch-card-title">{{ branch.title }}</h3>
+                    <p class="branch-card-address">{{ branch.address }}</p>
+                    <p class="branch-card-contact">{{ branch.contact_data }}</p>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock main %}

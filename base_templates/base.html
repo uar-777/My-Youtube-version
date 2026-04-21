@@ -1,0 +1,121 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" href="{% static 'MyCafe/style.css' %}?{% now 'U' %}">
+    <title>{{ title }}</title>
+</head>
+<body class="bg-black">
+<nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+    <div class="container-fluid">
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+            <!-- Левое меню -->
+            <ul class="navbar-nav me-auto gap-5 nav-left">
+
+                <li class="nav-item">
+                    <a class="nav-link text-light" href="{% url 'menu' %}">Меню</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-light" href="#" data-bs-toggle="dropdown">
+                        Кухня
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-dark">
+                        {% for cat in cats %}
+                        {% if cat.cat_type == 'Блюдо' %}
+                        <li><a class="dropdown-item" href="{% url 'menu_by_category' cat.slug  %} ">{{ cat.title }}</a></li>
+                        {% endif %}
+                        {% endfor %}
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-light" href="#" data-bs-toggle="dropdown">
+                        Бар
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark">
+                        {% for cat in cats %}
+                        {% if cat.cat_type == 'Напиток' %}
+                        <li><a class="dropdown-item" href="{% url 'menu_by_category' cat.slug %}">{{ cat.title }}</a></li>
+                        {% endif %}
+                        {% endfor %}
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-light" href="{% url 'menu_by_category' 'cat' %}">Cookies</a>
+                </li>
+
+            </ul>
+
+            <!-- Лого -->
+            <a class="navbar-brand fw-bold text-danger mx-auto nav-center" href="{% url 'main' %}">
+                MyCafe
+            </a>
+
+            <!-- Правое меню -->
+            <ul class="navbar-nav ms-auto gap-5 nav-right">
+
+                <li class="nav-item">
+                    <a class="nav-link text-light" href="{% url 'news' %}">Новости</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-light" href="{% url 'branches' %}">Филиалы</a>
+                </li>
+                {% if not request.user.is_authenticated %}
+                <li class="nav-item">
+                                    <a class="nav-link text-light" href="{% url 'login'%}">Войти</a>
+                </li>
+                {% else %}
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-light" href="#" data-bs-toggle="dropdown">
+                        Привет, {{ user.username }}
+                    </a>
+                                    {% endif %}
+
+                    <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                        <li><a class="dropdown-item" href="{% url 'main' %}#comments">Оставить отзыв</a></li>
+                        <li><a class="dropdown-item" href="{% url 'logout' %}">Выйти</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+<main class="main">
+    <div class="container">
+        {% block main %}
+
+        {% endblock main %}
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+</html>
+
+
+
+
+
+
+

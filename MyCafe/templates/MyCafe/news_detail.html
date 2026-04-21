@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block main %}
+
+<h1 class="detail-title text-center text-danger">{{ news.title }}</h1>
+
+
+{% if news.video %}
+
+
+<div class="news-video-container">
+
+ <video class="detail-video rounded" controls="controls" autoplay preload="metadata" height="100%" width="100%">
+                    <source src="{{ news.video.url }}" type="video/mp4">
+                </video>
+
+</div>
+
+<div class="news-description-block">
+
+    <h3 class="detail-subtitle text-danger">Описание</h3>
+
+    <p class="detail-description">
+        {{ news.description }}
+    </p>
+
+</div>
+
+
+{% else %}
+
+
+<div class="product-detail-page text-light">
+
+    <div class="detail-grid">
+
+        <div class="detail-image-box">
+            <img src="{{ news.photo.url }}" alt="{{ news.title }}" class="detail-image">
+        </div>
+
+        <div class="detail-info">
+
+            <h3 class="detail-subtitle">Описание</h3>
+
+            <p class="detail-description">
+                {{ news.description }}
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock main %}
